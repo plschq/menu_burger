@@ -1,0 +1,43 @@
+div.menu-burger-container {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+div.menu-burger-container * {
+    transition: .3s;
+}
+div.menu-burger-container div.menu-burger,
+div.menu-burger-container div.menu-burger::before,
+div.menu-burger-container div.menu-burger::after {
+    width: 100%;
+    height: 4px;
+    background-color: #000;
+    border-radius: 100px;
+}
+div.menu-burger-container div.menu-burger::before,
+div.menu-burger-container div.menu-burger::after {
+    content: '';
+    position: absolute;
+}
+div.menu-burger-container div.menu-burger::before {
+    top: 0;
+    transition: .3s;
+}
+div.menu-burger-container div.menu-burger::after {
+    bottom: 0;
+    transition: .3s;
+}
+div.menu-burger-container.opened div.menu-burger {
+    background: transparent;
+}
+div.menu-burger-container.opened div.menu-burger::before {
+    top: 50%;
+    transform: rotate(45deg) translateY(-50%);
+}
+div.menu-burger-container.opened div.menu-burger::after {
+    bottom: 50%;
+    transform: rotate(-45deg) translateY(50%);
+}
